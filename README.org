@@ -21,8 +21,7 @@ You can install =image-to-text= from source by evaluating the following code (fo
 #+begin_src emacs-lisp
 (package-vc-install
  '(image-to-text
-   :url "https://github.com/lmq-10/image-to-text"
-   :doc "README.org"))
+   :url "https://github.com/lmq-10/image-to-text"))
 #+end_src
 
 Alternatively, download the =image-to-text.el= file from this repo and store it somewhere in your =load-path=.

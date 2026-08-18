@@ -76,7 +76,7 @@
     (progn buffer-object)))
 
 (defun image-to-text--image-to-temp-file ()
-  "Write image in current buffer"
+  "Write image in current buffer to a temporary file."
   (let ((file (make-temp-file "emacs-image-to-text-")))
     (write-region (point-min) (point-max) file)
     (setq image-to-text--current-cropped-image file)))
