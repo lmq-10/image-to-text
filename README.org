@@ -1,0 +1,46 @@
+#+title: image-to-text: Easily extract text from an image
+
+This is a very simple wrapper for the [[https://github.com/tesseract-ocr/tesseract][tesseract]] OCR utility, in order to use it from Emacs' [[https://www.gnu.org/software/emacs/manual/html_node/emacs/Image-Mode.html][image-mode]].  I created it because I often open images in Emacs and I can't resist the urge to edit the text I see.  After all, I'm on a text editor!
+
+For those who never heard the term, OCR (which means [[https://en.wikipedia.org/wiki/Optical_character_recognition][Optical Character Recognition]]) refers to the process of converting images of text to actual text.  So, if you have an image with text in it (often the case for screenshots and the like), you can retrieve the text and manipulate it.
+
+* Requirements
+
+In order to use =image-to-text=, you need the =tesseract= executable installed in your system. Refer to its repository for instructions. For instance, in Debian based systems, run:
+
+#+begin_src sh
+sudo apt install tesseract-ocr
+#+end_src
+
+=image-to-text= has no dependencies on its own.
+
+* Installation
+
+You can install =image-to-text= from source by evaluating the following code (for Emacs 29+):
+
+#+begin_src emacs-lisp
+(package-vc-install
+ '(image-to-text
+   :url "https://github.com/lmq-10/image-to-text"
+   :doc "README.org"))
+#+end_src
+
+Alternatively, download the =image-to-text.el= file from this repo and store it somewhere in your =load-path=.
+
+* Usage
+
+Open any image on Emacs using =find-file= (or an equivalent like =dired-find-file=).  Then, call =M-x image-to-text= (you can bind it to a comfortable key, of course).  A buffer will pop up displaying the text found in the image.
+
+If you want to analyze only /part/ of an image, instead call =image-crop= (by default bound to =i c= in =image-mode=), select the desired zone, press =RET= to confirm, and *then* run =M-x image-to-text=.  This just works, no setup needed.  Note: =image-crop= was introduced in Emacs 29.
+
+By default, the language used is English (=eng=).  You can customize the default language with the variable =image-to-text-default-lang=.  You can change the language for a single invocation by calling =image-to-text= with a prefix argument, such as =C-u M-x image-to-text=.
+
+If your tesseract executable is not available in your PATH, or if Emacs can't find it for any reason, you can point to it directly by customizing the =image-to-text-tesseract-executable= variable.
+
+* Sample configuration
+
+#+begin_src emacs-lisp
+(use-package image-to-text
+  :bind (:map image-mode-map
+         ("t" . image-to-text)))
+#+end_src
