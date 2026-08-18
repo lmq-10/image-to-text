@@ -30,7 +30,7 @@ Alternatively, download the =image-to-text.el= file from this repo and store it 
 
 Open any image on Emacs using =find-file= (or an equivalent like =dired-find-file=).  Then, call =M-x image-to-text= (you can bind it to a comfortable key, of course).  A buffer will pop up displaying the text found in the image.
 
-If you want to analyze only /part/ of an image, instead call =image-crop= (by default bound to =i c= in =image-mode=), select the desired zone, press =RET= to confirm, and *then* run =M-x image-to-text=.  This just works, no setup needed.  Note: =image-crop= was introduced in Emacs 29.
+If you want to analyze only /part/ of an image, instead call =image-crop= (by default bound to =i c= in =image-mode=), select the desired zone, press =RET= to confirm, and *then* run =M-x image-to-text=.  This just works, no setup needed.  The crop is reverted after doing the OCR, so you don't accidentally modify the source image.  Note: =image-crop= was introduced in Emacs 29, and requieres SVG support.
 
 By default, the language used is English (=eng=).  You can customize the default language with the variable =image-to-text-default-lang=.  You can change the language for a single invocation by calling =image-to-text= with a prefix argument, such as =C-u M-x image-to-text=.
 

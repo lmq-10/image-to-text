@@ -57,6 +57,18 @@
   "Default language used by tesseract."
   :type 'string)
 
+(defcustom image-to-text-revert-crop-when-done t
+  "Whether to revert `image-crop' operations after `image-to-text'.
+
+By default, this is non-nil, and after running `image-to-text', the
+original image is reverted.  This is so you don't accidentally save a
+cropped image when you just wanted to focus in a part of it to do OCR
+analysis.
+
+If you really want to crop the image, save it first, then call
+`image-to-text'."
+  :type 'boolean)
+
 (defvar image-to-text--current-cropped-image nil
   "Temporary file used to store a cropped image.")
 
@@ -86,6 +98,12 @@
   (when image-to-text--current-cropped-image
     (delete-file image-to-text--current-cropped-image)
     (setq image-to-text--current-cropped-image nil)))
+
+(defun image-to-text--maybe-revert-crop ()
+  "Maybe revert crop done in source image."
+  (with-current-buffer image-to-text--source-image
+    (when (and image-to-text-revert-crop-when-done (buffer-modified-p))
+      (revert-buffer :ignore-auto :noconfirm :preserve-modes))))
 
 (defun image-to-text-return-to-source ()
   "Pop to the image buffer associated with current transcription."
@@ -131,6 +149,7 @@ argument), prompt the user for it."
         (image-to-text--cleanup))
       (pop-to-buffer-same-window output-buffer)
       (goto-char (point-min))
+      (image-to-text--maybe-revert-crop)
       (message "Running OCR...done"))))
 
 (defvar-keymap image-to-text-mode-map
